@@ -1,105 +1,76 @@
 "use strict";
 
-// element toggle function
-const elementToggleFunc = function (elem) {
-  elem.classList.toggle("active");
-};
+// ----- Mobile menu -----
+const menuBtn = document.querySelector("[data-menu-btn]");
+const nav = document.querySelector("[data-nav]");
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () {
-  elementToggleFunc(sidebar);
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
 });
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () {
-  elementToggleFunc(this);
+// close the menu after picking a link
+nav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuBtn.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
 });
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-  });
-}
+// ----- Footer year -----
+document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-  for (let i = 0; i < filterItems.length; i++) {
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-  }
-};
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-  filterBtn[i].addEventListener("click", function () {
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-  });
-}
-
-// contact form variables
+// ----- Contact form -----
+// Uses Web3Forms when an access key is set in index.html,
+// otherwise falls back to opening the visitor's email app.
+const MY_EMAIL = "naim191073@gmail.com";
 const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
+const formStatus = document.querySelector("[data-form-status]");
 
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
+function setStatus(text, type) {
+  formStatus.textContent = text;
+  formStatus.className = "form-status" + (type ? " " + type : "");
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const data = new FormData(form);
+  const key = data.get("access_key");
+
+  // No key yet: open a pre-filled email instead.
+  if (!key || key === "YOUR_WEB3FORMS_ACCESS_KEY") {
+    const subject = encodeURIComponent("Portfolio message from " + data.get("name"));
+    const body = encodeURIComponent(
+      data.get("message") + "\n\n— " + data.get("name") + " (" + data.get("email") + ")"
+    );
+    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+    return;
+  }
+
+  formBtn.disabled = true;
+  setStatus("Sending…");
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+    });
+    const result = await response.json();
+
+    if (result.success) {
+      form.reset();
+      setStatus("Thanks! Your message was sent.", "ok");
     } else {
-      formBtn.setAttribute("disabled", "");
+      throw new Error(result.message || "Request failed");
     }
-  });
-}
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
-    }
-  });
-}
-function sendEmail() {
-  Email.send({}).then(() => alert("This serviec is not available."));
-}
+  } catch (error) {
+    setStatus(`Sorry, that didn't work. Please email me at ${MY_EMAIL}.`, "error");
+  } finally {
+    formBtn.disabled = false;
+  }
+});

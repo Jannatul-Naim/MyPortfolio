@@ -2,504 +2,378 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jannatul Naim</title>
-
-    <!---favicon-->
-    <link
-      rel="shortcut icon"
-      href="./assets/images/logo.ico"
-      type="image/x-icon"
+    <title>Jannatul Naim — Robotics, AI &amp; Bioinformatics</title>
+    <meta
+      name="description"
+      content="Jannatul Naim — BSc student at United International University, Dhaka. Building projects in robotics, artificial intelligence and bioinformatics."
     />
+    <meta name="theme-color" content="#FFD60A" />
 
-    <!--custom css link-->
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <!-- link previews (LinkedIn, Facebook, WhatsApp...) -->
+    <meta property="og:title" content="Jannatul Naim — Robotics, AI & Bioinformatics" />
+    <meta
+      property="og:description"
+      content="Projects in robotics, artificial intelligence and bioinformatics."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/images/my-avatar.png" />
 
-    <!--google font link-->
+    <link rel="icon" href="./assets/images/logo.ico" type="image/x-icon" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
 
   <body>
-    <main>
-      <!--#SIDEBAR-->
-      <aside class="sidebar" data-sidebar>
-        <div class="sidebar-info">
-          <figure class="avatar-box">
-            <img
-              src="./assets/images/my-avatar.png"
-              alt="Jannatul Naim"
-              width="80"
-            />
-          </figure>
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#home" class="logo">Naim<span>.</span></a>
 
-          <div class="info-content">
-            <h1 class="name" title="Jannatul Naim">Jannatul Naim</h1>
+        <button
+          class="menu-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          data-menu-btn
+        >
+          <span></span><span></span><span></span>
+        </button>
 
-            <p class="title">Compatative Proggmer</p>
-          </div>
-
-          <button class="info_more-btn" data-sidebar-btn>
-            <span>Show Contacts</span>
-
-            <ion-icon name="chevron-down"></ion-icon>
-          </button>
-        </div>
-
-        <div class="sidebar-info_more">
-          <div class="separator"></div>
-
-          <ul class="contacts-list">
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="mail-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Email</p>
-
-                <a href="mailto:naim191073@gmail.com" class="contact-link"
-                  >naim191073@gmail.com</a
-                >
-              </div>
-            </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="phone-portrait-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Phone</p>
-
-                <a href="tel:+8801315650878" class="contact-link"
-                  >+8801315650878</a
-                >
-              </div>
-            </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="calendar-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Birthday</p>
-
-                <time datetime="2001-09-12">September 12, 2004</time>
-              </div>
-            </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <ion-icon name="location-outline"></ion-icon>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Location</p>
-
-                <address>Badda, Dhaka-1212, Bangladesh</address>
-              </div>
-            </li>
-          </ul>
-
-          <div class="separator"></div>
-
-          <ul class="social-list">
-            <li class="social-item">
-              <a href="https://github.com/Jannatul-Naim" class="social-link">
-                <ion-icon class="socials-icons" name="logo-gitHub"></ion-icon>
-              </a>
-            </li>
-
-            <li class="social-item">
-              <a
-                href="https://www.linkedin.com/in/jannatul-naim-apu-b6924225a/"
-                class="social-link"
-              >
-                <ion-icon class="socials-icons" name="logo-LinkedIn"></ion-icon>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </aside>
-
-      <!--- #main-content-->
-
-      <div class="main-content">
-        <!--#NAVBAR-->
-        <nav class="navbar">
-          <ul class="navbar-list">
-            <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link>About</button>
-            </li>
-
-            <li class="navbar-item" herf="Resume">
-              <button class="navbar-link" data-nav-link  >Resume</button>
-            </li>
-
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Blog</button>
-            </li>
-
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Contact</button>
-            </li>
+        <nav>
+          <ul class="nav-links" id="nav-links" data-nav>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
           </ul>
         </nav>
-        
-        <!-- #ABOUT-->
-        <article class="about active" data-page="about">
-          <header>
-            <h2 class="h2 article-title">About me</h2>
-          </header>
-
-          <section class="about-text">
-            <p>
-              I'm and Compatative Proggmer and Web Developer from Dhaka,
-              Bangladesh. I enjoy solving complex problems in simple ways.
-            </p>
-
-            <p>
-              My job is to build your website so that it is functional and
-              user-friendly but at the same time attractive. Moreover, I add
-              personal touch to your product and make sure that is eye-catching
-              and easy to use. My aim is to bring across your message and
-              identity in the most creative way. I created web design for many
-              famous brand companies.
-            </p>
-          </section>
-
-          <!-- service-->
-
-          <section class="service">
-            <h3 class="h3 service-title">What i'm doing</h3>
-
-            <ul class="service-list">
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img src="./assets/images/icon-dev.svg" width="40" />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Competitive Programming</h4>
-
-                  <p class="service-item-text">
-                    Crafting elegant code to solve complex challenges in the
-                    world of algorithms and data structures.
-                  </p>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-design.svg
-                "
-                    alt="design icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Front-End development</h4>
-
-                  <p class="service-item-text">
-                    The most modern and high-quality design made at a
-                    professional level.
-                  </p>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/q.png"
-                    alt="Web development icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Back-End Development</h4>
-
-                  <p class="service-item-text">
-                    High-quality development of sites at the professional level.
-                  </p>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-app.svg"
-                    alt="mobile app icon"
-                    width="40"
-                  />
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Mobile apps</h4>
-
-                  <p class="service-item-text">
-                    Professional development of applications for iOS and
-                    Android.
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-
-          <div class="modal-container" data-modal-container>
-            <div class="overlay" data-overlay></div>
-
-              <button class="modal-close-btn" data-modal-close-btn>
-               
-              </button>
-
-             
-            
-          </div>
-        </article>
-
-        <!--- #RESUME -->
-        <section id="resume">
-        <article class="resume" data-page="resume">
-          <header>
-            <h2 class="h2 article-title">Resume</h2>
-          </header>
-
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <ion-icon name="book-outline"></ion-icon>
-              </div>
-
-              <h3 class="h3">Education</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">
-                  <a href="https://www.uiu.ac.bd/"></a>
-                    <span> United International University</span></a
-                  >
-                </h4>
-
-                <span>2023 — Present</span>
-
-                <p class="timeline-text">
-                    United International University (UIU) is an esteemed institution known for its commitment to academic excellence and fostering a diverse, global learning environment.
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">
-                    <a href="https://acc.edu.bd/"></a>
-                    <span> Aadomjee Cantonment Public College</span></h4>
-
-                <span>2019 — 2021</span>
-
-                <p class="timeline-text">
-                    Aadomjee Cantonment Public College is a renowned educational institution, dedicated to providing quality education and shaping the future of its students in a vibrant learning community.
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">
-                    <a href="https://acc.edu.bd/"></a>
-                    <span>
-                    Bir Uttam Shaheed Samad School and College
-                    </span>
-                </h4>
-
-                <span>2017 — 2019</span>
-
-                <p class="timeline-text">
-                  Good Memories.
-                </p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <ion-icon name="book-outline"></ion-icon>
-              </div>
-
-              <h3 class="h3">Experience</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Online Competitive Programming</h4>
-
-                <span>2020 — Present</span>
-
-                <p class="timeline-text">
-                    I regularly participate in Codeforces contests, 
-                    honing my problem-solving skills and competing at a 
-                    high level in the world of competitive programming.
-                    Here is my profile.<a href="https://codeforces.com/profile/naimPAiNamp" style="color: aqua;">Codeforces</a>
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Web designer</h4>
-
-                <span>2010 — 2013</span>
-
-                <p class="timeline-text">
-                    During the Covid pandemic, I dived into web 
-                    development projects on Fiverr.Here is my profile.<a href="https://www.fiverr.com/" style="color: rgb(0, 189, 0);">Fiverr</a>
-                </p>
-              </li>
-            </ol>
-          </section>
-
-          <section class="skill">
-            <h3 class="h3 skills-title">My skills</h3>
-
-            <ul class="skills-list content-card">
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">Web design(HTML and CSS)</h5>
-                  <data value="80">80%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 80%"></div>
-                </div>
-              </li>
-
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">JavaScript</h5>
-                  <data value="70">70%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 70%"></div>
-                </div>
-              </li>
-
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">C and C++</h5>
-                  <data value="90">90%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 90%"></div>
-                </div>
-              </li>
-
-              <li class="skills-item">
-                <div class="title-wrapper">
-                  <h5 class="h5">Python</h5>
-                  <data value="70">70%</data>
-                </div>
-
-                <div class="skill-progress-bg">
-                  <div class="skill-progress-fill" style="width: 70%"></div>
-                </div>
-              </li>
-            </ul>
-          </section>
-        </article>
-        </section>
-
-  <!-- New Page -->
-              <button  data-select>
-                
-               
-              </button>
-
-        <!--- #BLOG-->
-        <article class="blog" data-page="blog">
-          <header>
-            <h2 class="h2 article-title">Small Blog</h2>
-          </header> 
-        </article>
-
-        <!--- #CONTACT-->
-        <article class="contact" data-page="contact">
-          <header>
-            <h2 class="h2 article-title">Contact</h2>
-          </header>
-
-          <section class="mapbox" data-mapbox>
-            <figure>
-              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3069.8168095156457!2d90.43698754279157!3d23.795546165290073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1695213200577!5m2!1sen!2sbd" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </figure>
-          </section>
-
-          <section class="contact-form">
-            <h3 class="h3 form-title">Contact Form</h3>
-
-            <form action="#" class="form" data-form onsubmit="sendEmail(); reset();return false;">
-              <div class="input-wrapper">
-                <input
-                  id = "contact_name"
-                  type="text"
-                  name="fullname"
-                  class="form-input"
-                  placeholder="Full name"
-                  required
-                  data-form-input
-                />
-
-                <input
-                id = "contact_email"
-                  type="email"
-                  name="email"
-                  class="form-input"
-                  placeholder="Email address"
-                  required data-form-input
-                />
-              </div>
-
-              <textarea
-              id = "contact_text"
-                name="message"
-                class="form-input"
-                placeholder="Your Message"
-                required
-                data-form-input
-              ></textarea>
-
-              <button class="form-btn" type="submit" disabled data-form-btn>
-                <ion-icon name="paper-plane"></ion-icon>
-                <span>Send Message</span>
-              </button>
-            </form>
-          </section>
-        </article>
       </div>
+    </header>
+
+    <main>
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="home">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="tag tag-yellow">Hi, I'm</p>
+            <h1>Jannatul Naim</h1>
+            <p class="hero-role">
+              <span class="hl hl-pink">Robotics</span>
+              <span class="hl hl-blue">AI</span>
+              <span class="hl hl-green">Bioinformatics</span>
+            </p>
+            <p class="hero-bio">
+              BSc student at United International University, Dhaka. I like
+              building things where hardware, software and learning systems
+              meet.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-yellow">See my projects</a>
+              <a href="#contact" class="btn btn-white">Get in touch</a>
+            </div>
+
+            <ul class="socials">
+              <li>
+                <a
+                  href="https://github.com/Jannatul-Naim"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="GitHub"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/jannatul-naim-apu-b6924225a/"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="LinkedIn"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:naim191073@gmail.com" aria-label="Email">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2.4V18h18V6.4l-9 6.3-9-6.3ZM4.3 6l7.7 5.4L19.7 6H4.3Z"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="hero-photo">
+            <img
+              src="./assets/images/my-avatar.png"
+              alt="Portrait of Jannatul Naim"
+              width="400"
+              height="400"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section class="section" id="about">
+        <div class="container">
+          <h2 class="section-title"><span class="tag tag-pink">01</span> About me</h2>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                I'm Jannatul Naim, a BSc student at United International
+                University in Dhaka, Bangladesh. I'm curious about how machines
+                learn, move and make sense of data — so most of my projects sit
+                somewhere between robotics, artificial intelligence and
+                bioinformatics.
+              </p>
+              <p>
+                I enjoy problem-solving, working in teams and learning by
+                building. Recently I trained GPT-style language models from
+                scratch on a single GPU, and I'm working on a robotic arm that
+                mimics human movement.
+              </p>
+            </div>
+
+            <ul class="interest-list">
+              <li class="card interest card-pink">
+                <span class="interest-icon" aria-hidden="true">🤖</span>
+                <h3>Robotics</h3>
+                <p>Robot arms, RC vehicles and the code that drives them.</p>
+              </li>
+              <li class="card interest card-blue">
+                <span class="interest-icon" aria-hidden="true">🧠</span>
+                <h3>Artificial Intelligence</h3>
+                <p>Language models, computer vision and deep learning.</p>
+              </li>
+              <li class="card interest card-green">
+                <span class="interest-icon" aria-hidden="true">🧬</span>
+                <h3>Bioinformatics</h3>
+                <p>Using computation to understand biological data.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section class="section section-tint" id="projects">
+        <div class="container">
+          <h2 class="section-title"><span class="tag tag-blue">02</span> Projects</h2>
+
+          <div class="project-grid">
+            <article class="card project">
+              <div class="project-head project-head-blue">
+                <span class="project-label">AI</span>
+              </div>
+              <div class="project-body">
+                <h3>Small GPT Model</h3>
+                <p>
+                  GPT-style language models (11M–185M parameters) trained from
+                  scratch on a single RTX 3060 — with training, evaluation,
+                  text generation, benchmarks and a small web demo.
+                </p>
+                <ul class="chips">
+                  <li>Python</li>
+                  <li>PyTorch</li>
+                  <li>Transformers</li>
+                </ul>
+                <a
+                  class="btn btn-small btn-white"
+                  href="https://github.com/Jannatul-Naim/small-GPT-Model"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub →</a
+                >
+              </div>
+            </article>
+
+            <article class="card project">
+              <div class="project-head project-head-pink">
+                <span class="project-label">Robotics</span>
+              </div>
+              <div class="project-body">
+                <h3>MimicArm</h3>
+                <p>
+                  A robotic arm that copies the movement of a human arm —
+                  combining hardware, motor control and motion tracking.
+                </p>
+                <ul class="chips">
+                  <li>Robotics</li>
+                  <li>Embedded</li>
+                  <li>Python</li>
+                </ul>
+                <a
+                  class="btn btn-small btn-white"
+                  href="https://github.com/Jannatul-Naim/MimicArm"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub →</a
+                >
+              </div>
+            </article>
+          </div>
+
+          <p class="more-link">
+            More on
+            <a href="https://github.com/Jannatul-Naim" target="_blank" rel="noopener"
+              >my GitHub profile</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section class="section" id="skills">
+        <div class="container">
+          <h2 class="section-title"><span class="tag tag-green">03</span> Skills</h2>
+
+          <div class="skill-groups">
+            <div class="card skill-group">
+              <h3>Languages</h3>
+              <ul class="chips chips-big">
+                <li>Python</li>
+                <li>C / C++</li>
+                <li>Java</li>
+                <li>JavaScript</li>
+                <li>HTML &amp; CSS</li>
+              </ul>
+            </div>
+            <div class="card skill-group">
+              <h3>AI &amp; Data</h3>
+              <ul class="chips chips-big">
+                <li>PyTorch</li>
+                <li>Deep Learning</li>
+                <li>CNNs</li>
+                <li>Language Models</li>
+              </ul>
+            </div>
+            <div class="card skill-group">
+              <h3>Tools</h3>
+              <ul class="chips chips-big">
+                <li>Git &amp; GitHub</li>
+                <li>Linux</li>
+                <li>VS Code</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EDUCATION ===== -->
+      <section class="section section-tint" id="education">
+        <div class="container">
+          <h2 class="section-title"><span class="tag tag-yellow">04</span> Education</h2>
+
+          <ol class="timeline">
+            <li class="card timeline-item">
+              <span class="timeline-date">2023 — Present</span>
+              <h3>
+                <a href="https://www.uiu.ac.bd/" target="_blank" rel="noopener"
+                  >United International University</a
+                >
+              </h3>
+              <p>BSc — ongoing.</p>
+            </li>
+            <li class="card timeline-item">
+              <span class="timeline-date">2019 — 2021</span>
+              <h3>
+                <a href="https://acc.edu.bd/" target="_blank" rel="noopener"
+                  >Adamjee Cantonment College</a
+                >
+              </h3>
+              <p>Higher Secondary Certificate (HSC) — GPA 5.00</p>
+            </li>
+            <li class="card timeline-item">
+              <span class="timeline-date">2017 — 2019</span>
+              <h3>Bir Uttam Shaheed Samad School and College</h3>
+              <p>Secondary School Certificate (SSC)</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section class="section" id="contact">
+        <div class="container">
+          <h2 class="section-title"><span class="tag tag-pink">05</span> Contact</h2>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <p class="contact-lead">
+                Have a project, an idea or a question? Send me a message — I'll
+                reply by email.
+              </p>
+              <ul class="contact-list">
+                <li>
+                  <strong>Email</strong>
+                  <a href="mailto:naim191073@gmail.com">naim191073@gmail.com</a>
+                </li>
+                <li>
+                  <strong>Location</strong>
+                  <span>Dhaka, Bangladesh</span>
+                </li>
+                <li>
+                  <strong>LinkedIn</strong>
+                  <a
+                    href="https://www.linkedin.com/in/jannatul-naim-apu-b6924225a/"
+                    target="_blank"
+                    rel="noopener"
+                    >Jannatul Naim</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <form class="card contact-form" data-form>
+              <!--
+                Web3Forms (free): get an access key at https://web3forms.com
+                and paste it below. Until then the form opens your
+                visitor's email app instead, so it always works.
+              -->
+              <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+              <input type="hidden" name="subject" value="New message from your portfolio" />
+              <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+              <label>
+                <span>Name</span>
+                <input type="text" name="name" required autocomplete="name" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" required autocomplete="email" />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea name="message" rows="5" required></textarea>
+              </label>
+
+              <button type="submit" class="btn btn-yellow" data-form-btn>
+                Send message
+              </button>
+              <p class="form-status" role="status" data-form-status></p>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
 
-   <!--- custom js link-->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span data-year></span> Jannatul Naim</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+
     <script src="./assets/js/script.js"></script>
-
-    <!--- ionicon link-->
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    ></script>
-    <script src="https://smtpjs.com/v3/smtp.js"
-    ></script>
-
   </body>
 </html>

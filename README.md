@@ -1,6 +1,6 @@
 # Jannatul Naim — Portfolio
 
-Personal portfolio of Jannatul Naim, a CSE student at United International University (Dhaka, Bangladesh) interested in **robotics, artificial intelligence and bioinformatics**.
+Personal portfolio of Jannatul Naim Apu, a CSE undergraduate at United International University (Dhaka, Bangladesh) and undergraduate researcher in **bioinformatics and machine learning**, with hands-on experience in robotics.
 
 🌐 **Live site:** https://jannatul-naim.github.io/MyPortfolio/
 
@@ -13,6 +13,7 @@ index.html            page content
 assets/css/style.css  "bold pop" theme, light + dark (flat colours, no gradients)
 assets/js/script.js   theme toggle, mobile menu, contact form
 assets/images/        photo and favicon
+assets/cv/            downloadable CV (PDF)
 ```
 
 ## Editing
@@ -20,6 +21,7 @@ assets/images/        photo and favicon
 - **Text, projects, skills, education:** edit `index.html`. Each section is marked with a `===== SECTION =====` comment.
 - **Colours:** change the variables at the top of `assets/css/style.css` (`--yellow`, `--pink`, `--blue`, `--green`). Dark-theme colours are in the `[data-theme="dark"]` block right below.
 - **Photo:** replace `assets/images/my-avatar.png` (square image works best).
+- **CV:** replace `assets/cv/Jannatul-Naim-Apu-CV.pdf` with the new PDF (keep the same file name).
 
 ## Contact form
 

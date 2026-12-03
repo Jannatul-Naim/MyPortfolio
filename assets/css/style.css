@@ -357,6 +357,7 @@ textarea:focus-visible {
 .hl-pink  { background: var(--pink); color: #fff; }
 .hl-blue  { background: var(--blue); color: #fff; }
 .hl-green { background: var(--green); color: var(--on-accent); }
+.hl-yellow { background: var(--yellow); color: var(--on-accent); }
 
 .hero-bio {
   max-width: 34rem;
@@ -455,42 +456,86 @@ textarea:focus-visible {
   font-size: 1.1rem;
 }
 
-.interest-list {
+.about-side {
   display: grid;
-  gap: 18px;
+  gap: 22px;
 }
 
-.interest {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 16px;
-  padding: 18px 20px;
+.side-card {
+  padding: 22px 24px;
 }
 
-.interest-icon {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border: var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  font-size: 1.6rem;
-}
-
-.interest h3 {
+.side-card h3 {
+  margin-bottom: 14px;
   font-size: 1.15rem;
 }
 
-.interest p {
-  color: var(--muted);
-  font-size: 0.95rem;
+.lang-list {
+  display: grid;
+  gap: 6px;
+}
+
+.lang-list strong {
+  display: inline-block;
+  min-width: 80px;
 }
 
 .card-pink  { background: var(--pink-soft); }
 .card-blue  { background: var(--blue-soft); }
 .card-green { background: var(--green-soft); }
+
+/* research */
+.research-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.research-card {
+  padding: 26px 28px;
+}
+
+.research-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.research-org {
+  margin: 4px 0 16px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.research-pub {
+  background: var(--pink-soft);
+}
+
+.research-pub h3 {
+  margin-bottom: 8px;
+}
+
+.bullet-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  border: var(--border);
+  border-radius: 3px;
+  background: var(--yellow);
+}
 
 /* projects */
 .project-grid {
@@ -521,6 +566,7 @@ textarea:focus-visible {
 
 .project-head-blue { background: var(--blue); }
 .project-head-pink { background: var(--pink); }
+.project-head-green { background: var(--green); }
 
 .project-label {
   padding: 2px 12px;
@@ -545,6 +591,11 @@ textarea:focus-visible {
 
 .project-body p {
   color: var(--muted);
+}
+
+.project-body .project-role {
+  color: var(--ink);
+  font-size: 0.95rem;
 }
 
 .project-body .btn {
@@ -598,6 +649,7 @@ textarea:focus-visible {
 .skill-icon-blue  { background: var(--blue); }
 .skill-icon-pink  { background: var(--pink); }
 .skill-icon-green { background: var(--green); }
+.skill-icon-yellow { background: var(--yellow); }
 
 .skill-group h3 {
   font-size: 1.2rem;
@@ -663,6 +715,11 @@ textarea:focus-visible {
 
 .timeline-item p {
   color: var(--muted);
+}
+
+.timeline-item p + p {
+  margin-top: 2px;
+  font-size: 0.95rem;
 }
 
 /* contact */
@@ -766,6 +823,7 @@ textarea:focus-visible {
 @media (max-width: 860px) {
   .hero-inner,
   .about-grid,
+  .research-grid,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -784,7 +842,7 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .menu-btn {
     display: flex;
   }

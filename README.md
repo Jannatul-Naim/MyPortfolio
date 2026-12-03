@@ -1,57 +1,35 @@
-# Jannatul Naim's Portfolio
+# Jannatul Naim — Portfolio
 
-Welcome to my GitHub portfolio dedicated to competitive programming! Here you'll find a record of my solutions to various programming challenges, contests, and algorithms.
+Personal portfolio of Jannatul Naim, a BSc student at United International University (Dhaka, Bangladesh) interested in **robotics, artificial intelligence and bioinformatics**.
 
-## Table of Contents
+🌐 **Live site:** https://jannatul-naim.github.io/MyPortfolio/
 
-- [About Me](#about-me)
-- [Education](#education)
-- [Codeforces Profile](#codeforces-profile)
-- [LeetCode Profile](#leetcode-profile)
-- [TopH Profile](#toph-profile)
-- [Contact](#contact)
+## What's inside
 
-## About Me
+A single static page: plain HTML, CSS and JavaScript, with no build step and no frameworks.
 
-Introduce yourself briefly as a competitive programmer. Share your experience, achievements, and what you enjoy most about competitive programming.
+```
+index.html            page content
+assets/css/style.css  "bold pop" theme, light + dark (flat colours, no gradients)
+assets/js/script.js   theme toggle, mobile menu, contact form
+assets/images/        photo and favicon
+```
 
-## Education
+## Editing
 
-### [ HSC ]
-- **Institute:** Adamjee Cantonment College
-- **Graduation Year:** 2021
-- **GPA:** 5.00
+- **Text, projects, skills, education:** edit `index.html`. Each section is marked with a `===== SECTION =====` comment.
+- **Colours:** change the variables at the top of `assets/css/style.css` (`--yellow`, `--pink`, `--blue`, `--green`). Dark-theme colours are in the `[data-theme="dark"]` block right below.
+- **Photo:** replace `assets/images/my-avatar.png` (square image works best).
 
-### [ BSc ]
+## Contact form
 
-- **Institute:** United International University
-- **Graduation Year:** On Going...
-- **GPA:** On Going...
+The form uses [Web3Forms](https://web3forms.com) (free):
 
-## Codeforces Profile
+1. Enter your email on web3forms.com to get an access key.
+2. In `index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with that key.
 
-- **Username:** naimPAiN
-- **Rating:** Unrated
-- **Handle Link:** [Codeforces Profile](https://codeforces.com/profile/naimPAiN)
+Until a key is set, the form opens the visitor's email app with the message already filled in, so it works either way.
 
-## LeetCode Profile
+## Hosting (free, GitHub Pages)
 
-- **Username:** naimPAiN
-- **Solved Problems:** 0
-- **Profile Link:** [LeetCode Profile](https://leetcode.com/naimPAiN/)
-
-## TopH Profile
-
-- **Username:** naimPAiN
-- **Rating:** Unrated
-- **Profile Link:** [Your Topcoder Profile](https://toph.co/u/naimPAiN)
-
-
-
-## Contact
-
-- **Email:** naim191073@gmail.com
-- **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/jannatul-naim-apu-b6924225a/)
-- **GitHub:** [GitHub Profile](https://github.com/Jannatul-Naim)
-
-Feel free to reach out to me through any of the above contact methods. I'm always interested in connecting with fellow competitive programmers and enthusiasts.
+Repository **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**. After a minute or two the site is live at the URL above.

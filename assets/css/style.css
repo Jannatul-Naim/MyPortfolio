@@ -572,13 +572,43 @@ textarea:focus-visible {
 }
 
 .skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   padding: 24px;
 }
 
-.skill-group h3 {
-  margin-bottom: 16px;
-  font-size: 1.2rem;
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: var(--border);
+  border-radius: 10px;
+  font-size: 1.4rem;
+}
+
+.skill-icon-blue  { background: var(--blue); }
+.skill-icon-pink  { background: var(--pink); }
+.skill-icon-green { background: var(--green); }
+
+.skill-group h3 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.skill-group p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 
 /* education */
 .timeline {

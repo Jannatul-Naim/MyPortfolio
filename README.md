@@ -1,6 +1,6 @@
 # Jannatul Naim — Portfolio
 
-Personal portfolio of Jannatul Naim, a BSc student at United International University (Dhaka, Bangladesh) interested in **robotics, artificial intelligence and bioinformatics**.
+Personal portfolio of Jannatul Naim, a CSE student at United International University (Dhaka, Bangladesh) interested in **robotics, artificial intelligence and bioinformatics**.
 
 🌐 **Live site:** https://jannatul-naim.github.io/MyPortfolio/
 

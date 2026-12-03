@@ -1,5 +1,29 @@
 "use strict";
 
+// ----- Light / dark theme -----
+const root = document.documentElement;
+const themeBtn = document.querySelector("[data-theme-btn]");
+
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeBtn.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+  );
+}
+
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+
+themeBtn.addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem("theme", next);
+  } catch (e) {
+    // storage blocked (private mode) — theme still switches for this visit
+  }
+});
+
 // ----- Mobile menu -----
 const menuBtn = document.querySelector("[data-menu-btn]");
 const nav = document.querySelector("[data-nav]");

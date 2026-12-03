@@ -29,6 +29,18 @@
     />
 
     <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <!-- set light/dark before the page draws, so it never flashes -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
   </head>
 
   <body>
@@ -36,6 +48,22 @@
     <header class="navbar">
       <div class="container navbar-inner">
         <a href="#home" class="logo">Naim<span>.</span></a>
+
+        <div class="nav-right">
+        <nav>
+          <ul class="nav-links" id="nav-links" data-nav>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact" class="nav-cta">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-btn" aria-label="Switch to dark theme" data-theme-btn>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a.75.75 0 0 0-1-.9A10.5 10.5 0 1 0 21.9 15.5a.75.75 0 0 0-.9-1Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17.5a1 1 0 0 1 1 1V22a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17.5 0a1 1 0 0 1 1-1H22a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM4.93 4.93a1 1 0 0 1 1.41 0l1.06 1.06A1 1 0 0 1 6 7.4L4.93 6.34a1 1 0 0 1 0-1.41Zm11.67 11.67a1 1 0 0 1 1.41 0l1.06 1.06a1 1 0 1 1-1.41 1.41l-1.06-1.06a1 1 0 0 1 0-1.41ZM4.93 19.07a1 1 0 0 1 0-1.41L6 16.6A1 1 0 1 1 7.4 18l-1.06 1.07a1 1 0 0 1-1.41 0ZM16.6 7.4a1 1 0 0 1 0-1.41l1.06-1.06a1 1 0 1 1 1.41 1.41L18 7.4a1 1 0 0 1-1.41 0Z"/></svg>
+        </button>
 
         <button
           class="menu-btn"
@@ -46,16 +74,7 @@
         >
           <span></span><span></span><span></span>
         </button>
-
-        <nav>
-          <ul class="nav-links" id="nav-links" data-nav>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact" class="nav-cta">Contact</a></li>
-          </ul>
-        </nav>
+        </div>
       </div>
     </header>
 
@@ -115,8 +134,8 @@
             <img
               src="./assets/images/my-avatar.png"
               alt="Portrait of Jannatul Naim"
-              width="400"
-              height="400"
+              width="288"
+              height="288"
             />
           </figure>
         </div>
